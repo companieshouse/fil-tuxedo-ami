@@ -313,7 +313,8 @@
 
 # For E5 DB connectivity: start keepalives after 220s idle, then every 60s
 # to keep connections active and below the 350s firewall timeout
-- ansible.posix.sysctl:
+- name: Configure keepalive probes
+  ansible.posix.sysctl:
     name: "{{ item.key }}"
     value: "{{ item.value }}"
     state: present
