@@ -311,6 +311,20 @@
 - name: Install Informix license
   command: "java -jar {{ informix_license_temp_dir.path }}/we_edition.jar -i silent -f {{ informix_license_temp_dir.path }}/informix_license_install.properties"
 
+# For E5 DB connectivity: start keepalives after 220s idle, then every 60s
+# to keep connections active and below the 350s firewall timeout
+- ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+  loop:
+    - key: net.ipv4.tcp_keepalive_time
+      value: 220
+    - key: net.ipv4.tcp_keepalive_intvl
+      value: 60
+    - key: net.ipv4.tcp_keepalive_probes
+      value: 5
+
 - name: Remove temporary directory for Informix license installer
   file:
     path: informix_license_temp_dir.path
